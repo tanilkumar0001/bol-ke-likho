@@ -639,7 +639,7 @@ function renderReview() {
           ${s.prescription.map(r => `<tr class="${r.low ? 'low' : ''}"><td style="font-weight:600">${esc(r.drug)}</td>
             <td><input data-rx="${r.drugId}" data-f="dose" value="${esc(r.dose)}"></td>
             <td><select data-rx="${r.drugId}" data-f="freq" class="${r.freq ? '' : 'empty'}"><option value="">Not mentioned</option>${['OD', 'BD', 'TDS', 'SOS'].map(f => `<option ${r.freq === f ? 'selected' : ''}>${f}</option>`).join('')}</select></td>
-            <td><input data-rx="${r.drugId}" data-f="days" value="${esc(r.days || '')}" placeholder="-" inputmode="numeric" style="width:60px"></td>
+            <td><input data-rx="${r.drugId}" data-f="days" value="${esc(r.days || '')}" placeholder="-" inputmode="numeric"></td>
             <td style="white-space:nowrap">${srcBtn(r.src)}<button class="del" data-act="delrx" data-id="${r.drugId}">×</button></td></tr>`).join('')}
         </tbody></table>` : '<div class="not-mentioned">Not mentioned</div>'}</div>
         <div class="section"><h3>Advice</h3>${itemsHtml('advice', s.advice)}</div>
