@@ -6,7 +6,7 @@ Bol ke Likho ("speak and write") is a voice-first prototype for small dental cli
 
 In a 1 to 5 chair clinic in a tier 2 or 3 town, the dentist explains the diagnosis to the patient in Telugu, Hindi or a mix, then has to write it all again in English. Notes end up short or missing, follow-ups are forgotten and the patient leaves with nothing they can read. In the chair the dentist's hands are gloved and busy, so speaking is the only practical input.
 
-**Live demo:** https://tanilkumar0001.github.io/bol-ke-likho/ · **Demo video:** VIDEO_LINK
+**Live demo:** https://tanilkumar0001.github.io/bol-ke-likho/ · **Demo video:** https://youtu.be/wZbgDm4hLUU
 
 ## The one core flow (works end to end)
 
