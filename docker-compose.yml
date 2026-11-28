@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    image: bol-ke-likho
+    ports:
+      - "8080:80"
+    # Optional: no variables are needed to run. See .env.example.
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped

@@ -6,7 +6,7 @@ Bol ke Likho ("speak and write") is a voice-first prototype for small dental cli
 
 In a 1 to 5 chair clinic in a tier 2 or 3 town, the dentist explains the diagnosis to the patient in Telugu, Hindi or a mix, then has to write it all again in English. Notes end up short or missing, follow-ups are forgotten and the patient leaves with nothing they can read. In the chair the dentist's hands are gloved and busy, so speaking is the only practical input.
 
-**Live demo:** _link added after publishing_ · **Demo video:** _link added after upload_
+**Live demo:** https://tanilkumar0001.github.io/bol-ke-likho/ · **Demo video:** VIDEO_LINK
 
 ## The one core flow (works end to end)
 
@@ -26,16 +26,20 @@ In a 1 to 5 chair clinic in a tier 2 or 3 town, the dentist explains the diagnos
 - No microphone? Tap one of the **demo visits** (Telugu, Hindi, English). They run the same pipeline with recorded-style transcripts.
 - Add `?demo=te&auto` to the URL to play a full visit hands-free (`hi` and `en` also work; `&speed=2` to go faster).
 
-## Run locally (no keys, no build step)
+## Run it (no keys needed)
+
+With Docker:
 
 ```bash
-git clone <this repo>
-cd bolkelikho
-python3 -m http.server 8000
-# open http://localhost:8000 in Chrome
+git clone https://github.com/tanilkumar0001/bol-ke-likho.git
+cd bol-ke-likho
+docker compose up --build
+# open http://localhost:8080 in Chrome
 ```
 
-Any static server works. The microphone needs `localhost` or HTTPS.
+No `.env` file and no API keys are needed: the app starts on its main screen and everything runs on the built-in rules engine. `.env.example` lists the one optional variable (a Gemini key for the optional AI mode, which is entered in the app's Settings and stays in the browser).
+
+Without Docker, any static server works, for example `python3 -m http.server 8000`. The microphone needs `localhost` or HTTPS.
 
 Run the tests (Node 18+):
 
@@ -60,6 +64,7 @@ node --test tests/parser.test.mjs
 Plain HTML, CSS and JavaScript modules. No framework, no server, no secrets.
 
 ```
+Dockerfile          nginx image that serves the app (docker compose up)
 index.html          app shell
 css/style.css       mobile-first UI
 js/app.js           screens and flow (check-in, visit, review, message, demo)
